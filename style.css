@@ -52,3 +52,20 @@ footer{padding:2rem;text-align:center;color:var(--muted);font-size:.8rem;border-
 .ribbon{overflow:hidden;white-space:nowrap}.track{display:flex;width:max-content;animation:slide 45s linear infinite}.track>div{display:flex;gap:.6rem;padding-right:.6rem}.rev .track{animation-direction:reverse}.ribbon:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ribbon{overflow-x:auto}}
+#mode{position:fixed;top:1rem;right:1rem;z-index:20;background:var(--card)}
+.home main{padding-top:4rem}
+.me{max-width:720px;margin:auto;padding:4.5rem 1.2rem 3rem;display:grid;gap:1.8rem}.back{color:var(--accent);text-decoration:none;justify-self:start}
+.me header{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}.me header div{flex:1;min-width:240px}.me h1{font-size:2.4rem;line-height:1.2}.me .avatar-img{width:160px;height:160px}
+.me .stats{grid-template-columns:repeat(4,1fr);height:auto}.me .scard{padding:1rem .4rem}.me .about-text p:last-child{margin:0}
+@media(max-width:560px){.me .stats{grid-template-columns:1fr 1fr}}
+.terminal,.terminal *,.chips button,.ribbon{font-family:'JetBrains Mono',monospace}
+.home .terminal{position:relative;width:min(820px,calc(100% - 2rem));background:linear-gradient(160deg,#211f1b,#151412);border-color:#4a463d;border-radius:14px;box-shadow:0 30px 60px -25px #000a,0 0 0 4px #93bfae14}
+.home .t-title{margin:-.4rem auto;font-size:.75rem}
+.line{flex-wrap:nowrap;align-items:center}.line .tp{white-space:nowrap}.field{position:relative;flex:1;min-width:0}
+#cmd,#ghost{display:block;width:100%;font:16px/2 'JetBrains Mono',monospace;padding:0;border:0;white-space:pre;font-variant-ligatures:none}
+#cmd{position:relative;caret-color:transparent}#cmd:focus{border:0}
+#ghost{position:absolute;inset:0;overflow:hidden;color:#6f6a60;pointer-events:none}#ghost b{visibility:hidden;font-weight:400}
+.cur{position:absolute;left:0;top:0;width:9px;height:20px;border-radius:2px;background:#93bfae;pointer-events:none;mix-blend-mode:screen;transition:transform .07s ease-out}
+.cur:nth-of-type(n){transform-origin:center}
+.cur~.cur{opacity:.35;transition-duration:.14s}.cur~.cur~.cur{opacity:.22;transition-duration:.22s}.cur~.cur~.cur~.cur{opacity:.12;transition-duration:.32s}
+#out .cmdline{color:#93bfae}#out .err{color:#d9a08f}
