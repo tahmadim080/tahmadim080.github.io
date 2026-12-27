@@ -69,3 +69,6 @@ footer{padding:2rem;text-align:center;color:var(--muted);font-size:.8rem;border-
 .cur:nth-of-type(n){transform-origin:center}
 .cur~.cur{opacity:.35;transition-duration:.14s}.cur~.cur~.cur{opacity:.22;transition-duration:.22s}.cur~.cur~.cur~.cur{opacity:.12;transition-duration:.32s}
 #out .cmdline{color:#93bfae}#out .err{color:#d9a08f}
+.still .cur{transition:none}.still .cur~.cur{visibility:hidden!important}
+.home main{padding:4.5rem 0 1.5rem;gap:1.2rem}
+.home .terminal{width:min(1200px,calc(100% - 2rem))}.home .t-body{height:68vh;height:68svh;min-height:360px;font-size:.95rem}
