@@ -63,3 +63,5 @@ function end(){if(done)return;done=true;removeEventListener('keydown',key,true);
 function key(e){e.preventDefault();e.stopPropagation();end()}
 addEventListener('keydown',key,true);s.onclick=end;setTimeout(end,2000)}
 splash();addEventListener('pageshow',e=>{if(e.persisted)splash()});
+// click or tap anywhere in the terminal to type, without breaking links or text selection
+term.addEventListener('click',e=>{if(e.target.closest('a,input')||String(getSelection()))return;cmd.focus({preventScroll:true});place()});
