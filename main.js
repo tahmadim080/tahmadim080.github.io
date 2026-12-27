@@ -1,8 +1,8 @@
 const R=document.documentElement,B=document.getElementById('mode');
-function mode(m){R.dataset.theme=m;B.textContent=m==='dark'?'Light':'Dark';try{localStorage.setItem('pf-mode',m)}catch(e){}}
+function mode(m){R.dataset.theme=m;if(B)B.textContent=m==='dark'?'Light':'Dark';try{localStorage.setItem('pf-mode',m)}catch(e){}}
 let s;try{s=localStorage.getItem('pf-mode')}catch(e){}
 mode(s||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-B.onclick=()=>mode(R.dataset.theme==='dark'?'light':'dark');
+if(B)B.onclick=()=>mode(R.dataset.theme==='dark'?'light':'dark');
 R.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('visible');
 t.querySelectorAll('.skfill').forEach(f=>f.style.width=t.dataset.level+'%');t.querySelectorAll('.lfill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(t)}),{threshold:.1});
