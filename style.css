@@ -99,3 +99,10 @@ html:has(body.home){overflow:hidden}
 .home .t-hdr{padding:.9rem 1.4rem;border-bottom-width:1px}.home .t-body{padding:1.3rem 1.6rem}
 .dc{width:13px;height:13px;border-radius:7px;corner-shape:squircle}
 .ribbon .dtag{border:1px solid var(--line);background:var(--card);border-radius:16px;corner-shape:squircle;padding:.35rem 1rem;box-shadow:none}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);font-family:'JetBrains Mono',monospace;transition:opacity .6s ease,transform .6s ease}
+#splash.gone{opacity:0;transform:scale(1.04);pointer-events:none}
+.boot{display:grid;justify-items:center;gap:.8rem;animation:rise .7s cubic-bezier(.22,1,.36,1)}
+.boot img{width:96px;height:96px;border-radius:50%;object-fit:cover}.boot strong{font-size:1.3rem}.boot span{color:var(--muted);font-size:.85rem}
+.boot i{width:220px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.boot b{display:block;height:100%;background:var(--accent);animation:load 1.8s cubic-bezier(.65,0,.35,1) both}
+@keyframes load{from{width:0}to{width:100%}}@keyframes rise{from{opacity:0;transform:translateY(14px)}}

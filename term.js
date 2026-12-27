@@ -51,3 +51,13 @@ try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=23.71
 if(!res.ok)throw 0;const c=(await res.json()).current;
 line.textContent='weather: '+Math.round(c.temperature_2m)+'°C, '+sky(c.weather_code)+', humidity '+c.relative_humidity_2m+'%'}
 catch(e){line.textContent='weather: unavailable right now. Run top again later.'}bottom()}
+// startup splash: once per browser tab session, any key or tap skips it
+(()=>{try{if(sessionStorage.getItem('booted'))return;sessionStorage.setItem('booted','1')}catch(e){}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const s=document.createElement('div');s.id='splash';
+s.innerHTML='<div class="boot"><img src="https://github.com/tahmadim080.png" alt=""><strong>tahmadim.tech</strong><span>starting fish shell…</span><i><b></b></i></div>';
+document.body.append(s);
+let done=false;
+function end(){if(done)return;done=true;removeEventListener('keydown',key,true);s.classList.add('gone');setTimeout(()=>{s.remove();place()},600)}
+function key(e){e.preventDefault();e.stopPropagation();end()}
+addEventListener('keydown',key,true);s.onclick=end;setTimeout(end,2000)})();
