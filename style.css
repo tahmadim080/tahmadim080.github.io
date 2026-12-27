@@ -89,15 +89,12 @@ html:has(body.home){overflow:hidden}
 .cur{background:var(--t-fg);mix-blend-mode:normal}.cur:first-of-type{opacity:.7}
 #out .cmdline{color:var(--t-blue)}#out .err{color:var(--t-red)}#out a{color:var(--t-purple)}.fetch dt{color:var(--t-green)}.fetch img{border-color:var(--t-blue)}
 @media(max-aspect-ratio:1/1),(max-height:500px){.home .terminal{width:calc(100% - 1.5rem)}}
-/* retro touch */
-.home main{padding:.6rem 0;gap:.6rem}
-.home .terminal{aspect-ratio:auto;height:calc(100dvh - 106px);width:min(calc(100% - 1.5rem),calc((100dvh - 106px)*2));border:2px solid var(--t-fg);border-radius:6px;box-shadow:7px 7px 0 var(--t-dim)}
-.home .terminal::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#00000012 3px 4px),radial-gradient(ellipse,transparent 65%,#00000026)}
-.home .t-hdr{border-bottom:2px solid var(--t-fg)}.home .dc{border-radius:1px}
-:root[data-theme=dark] .t-body{text-shadow:0 0 5px #abb2bf55}
-.ribbon{padding:2px 0 4px}.ribbon .dtag{border:1px solid var(--muted);border-radius:3px;box-shadow:2px 2px 0 var(--line)}
-@media(max-aspect-ratio:1/1),(max-height:500px){.home .terminal{height:auto;width:calc(100% - 1.5rem)}}
 /* previous spacing, same shape, about 30% bigger (was capped at 680px wide) */
 .home main{padding:1rem 0 .8rem;gap:.8rem}
 .home .terminal{flex:none;aspect-ratio:16/9;height:auto;max-width:none;width:min(880px,calc(100% - 2rem),calc((100dvh - 150px)*16/9))}
 @media(max-aspect-ratio:1/1),(max-height:500px){.home .terminal{aspect-ratio:auto;flex:1;width:calc(100% - 1.5rem)}}
+/* pixel font, clean edges */
+.terminal,.terminal *,.ribbon,.ribbon *{font-family:'VT323',monospace}
+.home .t-body,.home #cmd,.home #ghost{font-size:21px;line-height:1.6}
+.home .t-title{font-size:1.05rem}.ribbon .dtag{font-size:1.05rem}
+.cur{width:10px}

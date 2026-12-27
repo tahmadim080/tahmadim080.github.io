@@ -27,7 +27,7 @@ const all=[...hist].reverse().concat(['--help','fetch','dark','light','top','ls'
 tip=v?all.find(c=>c.length>v.length&&c.toLowerCase().startsWith(l))||'':'--help';
 const b=document.createElement('b');b.textContent=v;ghost.replaceChildren(b,tip.slice(v.length));place()}
 function place(){requestAnimationFrame(()=>{const i=cmd.getBoundingClientRect(),t=term.getBoundingClientRect(),o=out.parentElement.getBoundingClientRect(),c=document.createElement('canvas').getContext('2d');
-c.font="16px 'JetBrains Mono',monospace";const x=Math.min(c.measureText(cmd.value.slice(0,cmd.selectionStart)).width-cmd.scrollLeft,i.width-9),y=i.top+6;
+c.font="21px VT323,monospace";const x=Math.min(c.measureText(cmd.value.slice(0,cmd.selectionStart)).width-cmd.scrollLeft,i.width-9),y=i.top+6;
 curs.forEach(k=>{k.style.transform='translate('+(i.left-t.left+x-1)+'px,'+(y-t.top-1)+'px)';k.style.visibility=y>o.top&&y<o.bottom-12?'':'hidden'})})}
 cmd.addEventListener('input',draw);['keyup','click','focus','scroll'].forEach(n=>cmd.addEventListener(n,place));
 let idle;function snap(){term.classList.add('still');place();clearTimeout(idle);idle=setTimeout(()=>term.classList.remove('still'),150)}
@@ -51,3 +51,4 @@ try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=23.71
 if(!res.ok)throw 0;const c=(await res.json()).current;
 line.textContent='weather: '+Math.round(c.temperature_2m)+'°C, '+sky(c.weather_code)+', humidity '+c.relative_humidity_2m+'%'}
 catch(e){line.textContent='weather: unavailable right now. Run top again later.'}bottom()}
+document.fonts.load('21px VT323').then(place);
