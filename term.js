@@ -4,9 +4,10 @@ const links=[['GitHub','/github'],['LinkedIn','/linkedin'],['Discord','/discord'
 function print(text,url){const d=document.createElement('div');d.className=text.startsWith('~>')?'cmdline':/^(fish|cd):/.test(text)?'err':'';if(url){const a=document.createElement('a');a.href=url;a.textContent=text;d.append(a)}else d.textContent=text;out.append(d);out.parentElement.scrollTop=1e9}
 async function run(raw){
 const line=raw.trim()||'--help',low=line.toLowerCase();hist.push(line);at=hist.length;print('~> '+line);
-if(['--help','help'].includes(low))print('whoami            about me (also: who am i)\nls                list my projects\ncd <project>      open a project\ncat contacts.txt  show where to reach me\nclear             clear the screen\n--help            show this list');
-else if(['whoami','who am i'].includes(low))print("Hey! I’m TahmAdim, a passionate BSc CSE student. I love building things, breaking things, and figuring out how everything works under the hood.\n\nMy journey with Linux started back in 2019 and it changed everything. Since then I’ve distro-hopped through 80+ distributions, from Arch to Gentoo to NixOS, always chasing the perfect setup.\n\nI’m deeply interested in AI and have built vast knowledge in it. Currently grinding C++ for competitive programming while juggling university and late-night Genshin Impact sessions.\n\nBased in Bangladesh, dreaming globally, building daily.");
-else if(low==='cat contacts.txt')links.forEach(l=>print(l[0],l[1]));
+if(['--help','help'].includes(low))print('fetch             who I am\ntop               your local time and weather\nls                list my projects\ncd <project>      open a project\ntouch             show where to reach me\nclear             clear the screen\n--help            show this list');
+else if(low==='fetch')fetchCard();
+else if(low==='top')await top_();
+else if(low==='touch')links.forEach(l=>print(l[0],l[1]));
 else if(low==='clear')out.textContent='';
 else if(low==='ls'||low==='cd'||low.startsWith('cd ')){
 const d=await repos;
@@ -19,7 +20,7 @@ else print('fish: Unknown command: '+line+'. Try --help.')}
 const ghost=document.getElementById('ghost'),curs=document.querySelectorAll('.cur'),term=document.getElementById('term');let names=[],tip='';
 repos.then(d=>{names=(d||[]).map(r=>'cd '+r.name);draw()});
 function draw(){const v=cmd.value,l=v.toLowerCase();
-const all=[...hist].reverse().concat(['--help','whoami','who am i','ls','cat contacts.txt','clear'],names);
+const all=[...hist].reverse().concat(['--help','fetch','top','ls','touch','clear'],names);
 tip=v?all.find(c=>c.length>v.length&&c.toLowerCase().startsWith(l))||'':'--help';
 const b=document.createElement('b');b.textContent=v;ghost.replaceChildren(b,tip.slice(v.length));place()}
 function place(){requestAnimationFrame(()=>{const i=cmd.getBoundingClientRect(),t=term.getBoundingClientRect(),o=out.parentElement.getBoundingClientRect(),c=document.createElement('canvas').getContext('2d');
@@ -36,3 +37,16 @@ else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();at=Math.max(0
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>run(b.textContent).then(draw));
 print('Welcome. Press Enter to run --help.');
 draw();if(matchMedia('(pointer:fine)').matches)cmd.focus();
+function add(tag,cls,text,to){const e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;to.append(e);return e}
+function bottom(){out.parentElement.scrollTop=1e9}
+function fetchCard(){const card=add('div','fetch','',out),img=add('img','','',card),list=add('dl','','',card);img.src='https://github.com/tahmadim080.png';img.alt='TahmAdim';
+[['name','TahmAdim'],['university','Daffodil International University'],['education','BSc in CSE, currently studying'],['location','Bangladesh'],['fav game','Genshin Impact'],['fav distro','CutefishOS']].forEach(([k,v])=>{add('dt','',k+':',list);add('dd','',v,list)});bottom()}
+const sky=c=>c===0?'clear sky':c<4?'partly cloudy':c<50?'fog':c<60?'drizzle':c<70?'rain':c<80?'snow':c<85?'rain showers':c<95?'snow showers':'thunderstorm';
+async function top_(){const clock=add('div','cmdline','',out),now=()=>clock.textContent='time: '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
+now();const tick=setInterval(()=>clock.isConnected?now():clearInterval(tick),1000);
+const line=add('div','','weather: waiting for location permission…',out);bottom();
+try{const p=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{timeout:10000}));
+const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.coords.latitude.toFixed(2)+'&longitude='+p.coords.longitude.toFixed(2)+'&current=temperature_2m,relative_humidity_2m,weather_code');
+if(!res.ok)throw 0;const c=(await res.json()).current;
+line.textContent='weather: '+Math.round(c.temperature_2m)+'°C, '+sky(c.weather_code)+', humidity '+c.relative_humidity_2m+'%'}
+catch(e){line.textContent='weather: unavailable. Allow location access and run top again.'}bottom()}
