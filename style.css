@@ -93,8 +93,9 @@ html:has(body.home){overflow:hidden}
 .home main{padding:1rem 0 .8rem;gap:.8rem}
 .home .terminal{flex:none;aspect-ratio:16/9;height:auto;max-width:none;width:min(880px,calc(100% - 2rem),calc((100dvh - 150px)*16/9))}
 @media(max-aspect-ratio:1/1),(max-height:500px){.home .terminal{aspect-ratio:auto;flex:1;width:calc(100% - 1.5rem)}}
-/* pixel font, clean edges */
-.terminal,.terminal *,.ribbon,.ribbon *{font-family:'VT323',monospace}
-.home .t-body,.home #cmd,.home #ghost{font-size:21px;line-height:1.6}
-.home .t-title{font-size:1.05rem}.ribbon .dtag{font-size:1.05rem}
-.cur{width:10px}
+/* squircle corners; browsers without corner-shape show ordinary rounded ones */
+.terminal,.terminal *,.ribbon,.ribbon *{font-family:'JetBrains Mono',monospace}
+.home .terminal{border-radius:36px;corner-shape:squircle;overflow:hidden;box-shadow:0 24px 60px -30px #0007}
+.home .t-hdr{padding:.9rem 1.4rem;border-bottom-width:1px}.home .t-body{padding:1.3rem 1.6rem}
+.dc{width:13px;height:13px;border-radius:7px;corner-shape:squircle}
+.ribbon .dtag{border:1px solid var(--line);background:var(--card);border-radius:16px;corner-shape:squircle;padding:.35rem 1rem;box-shadow:none}
