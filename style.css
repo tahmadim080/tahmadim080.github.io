@@ -43,3 +43,12 @@ footer{padding:2rem;text-align:center;color:var(--muted);font-size:.8rem;border-
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.js .reveal.visible{opacity:1;transform:none}
 @media(max-width:768px){.nav-links{gap:.7rem;overflow-x:auto}.nav-logo{display:none}.about-grid,.cpcard{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+.home main{min-height:100svh;padding:88px 0 2rem;display:flex;flex-direction:column;justify-content:center;gap:1.6rem}
+.home .nav-logo{display:block}.home #mode{margin-left:auto}
+.home .terminal{width:min(760px,calc(100% - 2rem))}.home .t-body{height:min(52vh,440px);overflow-y:auto}
+.line{display:flex;gap:.6rem;flex-wrap:wrap}#cmd{flex:1;min-width:8ch;background:none;border:0;color:inherit;font:inherit;font-size:16px;outline:0;caret-color:#93bfae}#cmd:focus{border-bottom:1px solid #38352f}
+#out div{white-space:pre-wrap}#out a{color:#93bfae}
+.chips{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}.chips button{font:inherit;font-size:.8rem;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.3rem .8rem;cursor:pointer}
+.ribbon{overflow:hidden;white-space:nowrap}.track{display:flex;width:max-content;animation:slide 45s linear infinite}.track>div{display:flex;gap:.6rem;padding-right:.6rem}.rev .track{animation-direction:reverse}.ribbon:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ribbon{overflow-x:auto}}
